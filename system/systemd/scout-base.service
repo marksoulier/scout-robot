@@ -1,0 +1,15 @@
+[Unit]
+Description=AgileX Scout 2.0 ROS 2 base driver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agilex
+# wait up to 60 s for the CAN adapter / can0 to be up
+ExecStartPre=/bin/bash -c 'for i in $(seq 60); do ip link show can0 2>/dev/null | grep -q "state UP\|LOWER_UP" && exit 0; sleep 1; done; exit 1'
+ExecStart=/bin/bash -c 'source /opt/ros/foxy/setup.bash && source /home/agilex/ros2_ws/install/setup.bash && exec ros2 launch scout_base scout_base.launch.py port_name:=can0'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

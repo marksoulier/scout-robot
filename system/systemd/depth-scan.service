@@ -1,0 +1,13 @@
+[Unit]
+Description=RealSense depth -> /scan (virtual 2D lidar)
+After=realsense.service
+Wants=realsense.service
+
+[Service]
+User=agilex
+ExecStart=/bin/bash -c 'source /opt/ros/foxy/setup.bash && exec ros2 run depthimage_to_laserscan depthimage_to_laserscan_node --ros-args -r depth:=/camera/depth/image_rect_raw -r depth_camera_info:=/camera/depth/camera_info -p output_frame:=camera_depth_frame -p range_min:=0.3 -p range_max:=6.0 -p scan_height:=10'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Intel RealSense D435i ROS 2 node
+After=network-online.target
+
+[Service]
+User=agilex
+ExecStart=/bin/bash -c 'source /opt/ros/foxy/setup.bash && exec ros2 launch realsense2_camera rs_launch.py camera_name:=camera depth_module.profile:=640x480x15 rgb_camera.profile:=640x480x15 align_depth.enable:=true enable_gyro:=true enable_accel:=true unite_imu_method:=2 initial_reset:=true'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
